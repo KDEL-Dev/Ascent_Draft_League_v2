@@ -247,7 +247,7 @@
                         </div>
                         <p>Stats from all previous seasons</p>
                         <div class="flex-grow-1">
-                            <a class="btn btn-primary disabled" href="statistics.php">Enter</a>
+                            <a class="btn btn-primary" href="legacy-user-stats.php">Enter</a>
                         </div>
                         
                     </div>

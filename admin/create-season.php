@@ -42,6 +42,8 @@
 
         $seasonFormat = trim($_POST["season_format"]) ?? "";
 
+        $isLegacy = isset($_POST['is_legacy']) ? 1:0; //added to track legacy or not
+
         // Remember: This is how you can quickly test if form is submitting.
         // echo "<pre>";
         //     var_dump($seasonNumber, $seasonName, $seasonFormat);
@@ -73,8 +75,8 @@
                 // 1. Create the season
                 $sql = "
                     INSERT INTO seasons
-                        (season_number, season_name, format)
-                    VALUES (?, ?, ?)
+                        (season_number, season_name, format, legacy)
+                    VALUES (?, ?, ?, ?)
                 ";
 
                 $stmt = $conn->prepare($sql);
@@ -84,10 +86,11 @@
                 }
 
                 $stmt->bind_param(
-                    "iss",
+                    "issi",
                     $seasonNumber,
                     $seasonNameValue,
-                    $seasonFormatValue
+                    $seasonFormatValue,
+                    $isLegacy
                 );
 
                 $stmt->execute();
@@ -214,12 +217,30 @@
                 <label for="season_format">Format</label>
                 <input id="season_format" type="text" name="season_format" max="100" class="form-control" required>
             </div>
+            <div class="mb-3 form-check">
+                <input
+                    type="checkbox"
+                    id="is_legacy"
+                    name="is_legacy"
+                    value="1"
+                    class="form-check-input"
+                >
+
+                <label for="is_legacy" class="form-check-label">
+                    Legacy Season
+                </label>
+
+                <div class="form-text">
+                    Enable this if the season is being used for historical match entry.
+                </div>
+            </div>
             <div>
                 <button type="submit" class="btn btn-primary">Create</button>
             </div>
+            
         </form>
     </main>
-<script src="javascript/script.js"></script>
+<script src="../javascript/script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>

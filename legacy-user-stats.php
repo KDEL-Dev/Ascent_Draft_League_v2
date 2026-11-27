@@ -31,7 +31,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://kit.fontawesome.com/4a4034fc29.js" crossorigin="anonymous"></script>
 
-    <title>Legacy Stats</title>
+    <title>Legacy User Stats</title>
 </head>
 <body class="bg-body-secondary">
     <nav class="px-3 mb-3 sticky-top navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
@@ -42,7 +42,7 @@
             <h1 class="fs-3">Legacy Stats</h1>   
             <div class="border-bottom p-3">
                 <!-- This will be buttons/controls for stats -->
-                 <a href="#" class="ms-auto btn btn-primary">New Entry</a> 
+                 <a href="admin/new-match-entry.php" class="ms-auto btn btn-primary">New Entry</a> 
             </div>
         </div>
         <div class="container p-3 bg-white">
