@@ -105,7 +105,8 @@ foreach ($showdownData as $pkmnKey => $pkmn) {
 
     if (
         isset($pkmn['isNonstandard']) &&
-        $pkmn['isNonstandard'] !== false
+        $pkmn['isNonstandard'] !== false &&
+        $pkmn['isNonstandard'] !== 'Past'
     ) {
         $skipped++;
         continue;

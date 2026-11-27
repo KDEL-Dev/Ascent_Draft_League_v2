@@ -82,8 +82,20 @@
     </nav>
 
     <main class="container bg-white p-3">
-        <a href="../legacy-user-stats.php" class="btn btn-primary" >Return</a>
-        <h2>TEST</h2>
+
+        <div class="w-100 justify-self-start">
+                
+            <!-- <a href="<?= BASE_URL ?>index.php" class="btn btn-secondary">Back</a> -->
+
+            <a href="<?= BASE_URL ?>legacy-user-stats.php" class="d-flex align-items-center">
+                
+                <i class="backBtn fa-solid fa-arrow-left fa-2x"></i>
+
+            </a>
+                
+        </div> 
+
+        <h2  class="text-center">Create New Legacy Entry</h2>
         <hr>
 
         <!-- SEASON SELECTION -->
