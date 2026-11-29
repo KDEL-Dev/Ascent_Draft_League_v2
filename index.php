@@ -34,6 +34,7 @@
                         is_active,
                         format
                     FROM seasons
+                    WHERE NOT legacy = 1
                     ORDER BY season_number ASC
     ";
 

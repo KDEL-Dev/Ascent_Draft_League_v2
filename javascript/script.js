@@ -2425,8 +2425,10 @@ function addPokemon(pokemon, resultsContainer) {
 
     if (isPlayer1) {
         pokemonSearch1.value = "";
+        pokemonSearch1.focus();
     } else {
         pokemonSearch2.value = "";
+        pokemonSearch2.focus();
     }
 }
 
@@ -2861,6 +2863,56 @@ document.querySelectorAll('.competitor-status').forEach(select => {
             this.disabled = false;
         }
     });
+});
+
+
+
+// -------------------------------------------------
+// -------------LEGACY: GET MATCH DETAIL-----------
+// -------------------------------------------------
+
+document.querySelectorAll('.view-match').forEach(button => {
+
+    button.addEventListener('click', async function () {
+
+        const matchId = this.dataset.matchId;
+
+        const content = document.getElementById('matchDetailsContent');
+
+        content.innerHTML = `
+            <p class="text-center">Loading match details...</p>
+        `;
+
+        try {
+
+            const response = await fetch(
+                `api/legacyInfo/get-match-details.php?match_id=${matchId}`
+            );
+
+            const match = await response.json();
+
+            if (match.error) {
+                content.textContent = match.error;
+                return;
+            }
+
+            content.innerHTML = `
+                <h5>Match #${match.id}</h5>
+                <p>Season ID: ${match.season_id}</p>
+                <p>Result: ${match.result}</p>
+                <p>Replay: ${match.match_replay ?? 'No replay available'}</p>
+            `;
+
+        } catch (error) {
+
+            content.textContent = 'Unable to load match details.';
+
+            console.error(error);
+
+        }
+
+    });
+
 });
 
 

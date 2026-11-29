@@ -19,6 +19,90 @@
     $teamNameResult = $stmt->get_result();
 
     $teamName = $teamNameResult->fetch_assoc()['default_team_name'];
+
+
+
+    // --------------------------------------
+    // RETRIEVE LEGACY PLAYER STATISTICS
+    // --------------------------------------
+
+    $sql = "SELECT
+                lu.id,
+                lu.team_name,
+
+                COUNT(DISTINCT CASE
+                    WHEN lmi.result = lu.id THEN lmi.id
+                END) AS total_wins,
+
+                COUNT(DISTINCT CASE
+                    WHEN (lmi.player1 = lu.id OR lmi.player2 = lu.id)
+                    AND lmi.result != lu.id
+                    THEN lmi.id
+                END) AS total_losses,
+
+                COALESCE(SUM(lms.kills), 0) AS total_kills,
+                COALESCE(SUM(lms.deaths), 0) AS total_deaths,
+
+                COUNT(DISTINCT lmi.id) AS total_matches
+
+            FROM legacy_users lu
+
+            LEFT JOIN legacy_match_info lmi
+                ON lmi.player1 = lu.id OR lmi.player2 = lu.id
+
+            LEFT JOIN legacy_match_stats lms
+                ON lms.matchup_id = lmi.id
+                AND lms.player_id = lu.id
+
+            GROUP BY
+                lu.id,
+                lu.team_name
+
+            ORDER BY total_wins DESC, total_kills DESC
+    ";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->execute();
+
+    $legacyStats = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+    $stmt->close();
+
+
+
+    // RETRIEVE MATCH HISTORY
+    // making this mainly to help me track where I am with inputting data
+
+    $matchHistorySql =" SELECT
+                        lmi.id,
+                        seasons.season_name,
+                        lu1.team_name AS player1,
+                        lu2.team_name AS player2,
+                        CASE
+                            WHEN lmi.result = lmi.player1 THEN lu1.team_name
+                            WHEN lmi.result = lmi.player2 THEN lu2.team_name
+                            ELSE 'Unknown'
+                        END AS result,
+                        lmi.match_replay,
+                        lmi.created_at
+                        FROM legacy_match_info lmi
+                        JOIN legacy_users lu1
+                            ON lu1.id = lmi.player1
+                        JOIN legacy_users lu2
+                            ON lu2.id = lmi.player2
+                        JOIN seasons
+                            ON lmi.season_id = seasons.id
+                        ORDER BY lmi.created_at DESC;
+
+    ";
+
+    $matchHistoryStmt = $conn->prepare($matchHistorySql);
+    $matchHistoryStmt->execute();
+
+    $matchHistoryResult = $matchHistoryStmt->get_result();
+    $matchHistory = $matchHistoryResult->fetch_all(MYSQLI_ASSOC);
+
+    $matchHistoryStmt->close();
 ?>
 
 <!DOCTYPE html>
@@ -31,7 +115,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://kit.fontawesome.com/4a4034fc29.js" crossorigin="anonymous"></script>
 
-    <title>Legacy User Stats</title>
+    <title>Ascent - Legacy User Stats</title>
 </head>
 <body class="bg-body-secondary">
     <nav class="px-3 mb-3 sticky-top navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
@@ -39,7 +123,19 @@
     </nav>
     <main>
         <div class="container p-3 bg-white">
-            <h1 class="fs-3">Legacy Stats</h1>   
+
+            <div class="w-100 justify-self-start">
+            
+            <!-- <a href="<?= BASE_URL ?>index.php" class="btn btn-secondary">Back</a> -->
+
+             <a href="<?= BASE_URL ?>index.php" class="d-flex align-items-center">
+                
+                <i class="backBtn fa-solid fa-arrow-left fa-2x"></i>
+
+             </a>
+             
+        </div> 
+            <h1 class="fs-3 text-center">Legacy Stats</h1>   
             <div class="border-bottom p-3">
                 <!-- This will be buttons/controls for stats -->
                  <a href="admin/new-match-entry.php" class="ms-auto btn btn-primary">New Entry</a> 
@@ -51,12 +147,167 @@
             <!-- I guess this really should be two different statistics. One for Players records and One for 
              Pokemon Stats. I'll start off with just playoff stats? Or do I need to do this in a way where I input
              all stats from a match which includes pokemon stats and game result? -->
-             <table>
+             <div class="container p-3 bg-white">
 
-             </table>
+                <div>
+
+                    <h2 class="fs-5 mb-3">Player Statistics</h2>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-hover table-bordered align-middle">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Team</th>
+                                    <th>Wins</th>
+                                    <th>Losses</th>
+                                    <th>Total Kills</th>
+                                    <th>Total Deaths</th>
+                                    <th>Matches Played</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <?php foreach ($legacyStats as $player): ?>
+
+                                    <tr>
+                                        <td>
+                                            <?= htmlspecialchars($player['team_name']) ?>
+                                        </td>
+
+                                        <td><?= (int)$player['total_wins'] ?></td>
+
+                                        <td><?= (int)$player['total_losses'] ?></td>
+
+                                        <td><?= (int)$player['total_kills'] ?></td>
+
+                                        <td><?= (int)$player['total_deaths'] ?></td>
+
+                                        <td><?= (int)$player['total_matches'] ?></td>
+                                    </tr>
+
+                                <?php endforeach; ?>
+
+                                <?php if (empty($legacyStats)): ?>
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted">
+                                            No legacy statistics available.
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+
+                    <h2 class="fs-5 mb-3">Match History</h2>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-hover table-bordered align-middle">
+                            
+                            <thead class="table-dark ">
+
+                                <tr>
+                                    <th>id</th>
+                                    <th>Player 1</th>
+                                    <th>Player 2</th>
+                                    <th>Result</th>
+                                    <th>Season</th>
+                                    <th>Match Detail</th>
+                                    <th>Replay</th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <?php foreach($matchHistory as $match): ?>
+
+                                <tr>
+                                    <td><?= $match['id'] ?></td>
+                                    <td><?= $match['player1'] ?></td>
+                                    <td><?= $match['player2'] ?></td>
+                                    <td><?= $match['result'] ?></td>
+                                    <td><?= $match['season_name'] ?></td>
+                                    <td>
+                                        <button data-match-id="<?= (int)$match['id'] ?>"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#matchDetailsModal"
+                                                class="view-match btn btn-primary btn-sm rounded-0">
+                                                View Details
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <a href="<?= $match['match_replay'] ?>" target="_blank" class="link-primary"><?= $match['match_replay'] ?></a>
+                                    </td>
+                                </tr>
+
+                                <?php endforeach ?>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
         
 
+        <div class="modal fade" id="matchDetailsModal" tabindex="-1">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Match Details</h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body" id="matchDetailsContent">
+
+                        <p class="text-center">Loading match details...</p>
+
+                        <table class="">
+
+                            <thead class="table-dark">
+
+                                <tr>
+
+                                    <th>Pokemon</th>
+                                    <th>Kills</th>
+                                    <th>Deaths</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
     </main>
     <script src="javascript/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
