@@ -126,30 +126,33 @@
 
             <div class="w-100 justify-self-start">
             
-            <!-- <a href="<?= BASE_URL ?>index.php" class="btn btn-secondary">Back</a> -->
+                <!-- <a href="<?= BASE_URL ?>index.php" class="btn btn-secondary">Back</a> -->
 
-             <a href="<?= BASE_URL ?>index.php" class="d-flex align-items-center">
-                
-                <i class="backBtn fa-solid fa-arrow-left fa-2x"></i>
+                <a href="<?= BASE_URL ?>index.php" class="d-flex align-items-center">
+                    
+                    <i class="backBtn fa-solid fa-arrow-left fa-2x"></i>
 
-             </a>
+                </a>
              
-        </div> 
+            </div> 
+
             <h1 class="fs-3 text-center">Legacy Stats</h1>   
-            <div class="border-bottom p-3">
-                <!-- This will be buttons/controls for stats -->
-                 <a href="admin/new-match-entry.php" class="ms-auto btn btn-primary">New Entry</a> 
-            </div>
+            
+            
         </div>
         <div class="container p-3 bg-white">
-            <!-- Results will appear in here -->
 
-            <!-- I guess this really should be two different statistics. One for Players records and One for 
-             Pokemon Stats. I'll start off with just playoff stats? Or do I need to do this in a way where I input
-             all stats from a match which includes pokemon stats and game result? -->
-             <div class="container p-3 bg-white">
+             <div class="border-top">
 
-                <div>
+                <div class="py-3 border-bottom">
+                    <!-- This will be buttons/controls for stats -->
+                     <a href="admin/new-match-entry.php" class="ms-auto btn btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        New Entry
+                    </a> 
+                </div>
+
+                <div class="py-3">
 
                     <h2 class="fs-5 mb-3">Player Statistics</h2>
 
@@ -276,30 +279,63 @@
 
                     <div class="modal-body" id="matchDetailsContent">
 
-                        <p class="text-center">Loading match details...</p>
+                        <!-- PLAYER 1 STATISTICS -->
 
-                        <table class="">
+                        <h6 id="legacyPlayer1Name" class="mb-2"></h6>
 
-                            <thead class="table-dark">
+                        <div class="table-responsive mb-4">
 
-                                <tr>
+                            <table class="table table-bordered table-striped">
 
-                                    <th>Pokemon</th>
-                                    <th>Kills</th>
-                                    <th>Deaths</th>
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Pokemon</th>
+                                        <th>Kills</th>
+                                        <th>Deaths</th>
+                                    </tr>
+                                </thead>
 
-                                </tr>
+                                <tbody id="legacyDetailTbody1">
 
-                            </thead>
+                                </tbody>
 
-                            <tbody>
+                            </table>
 
-                                <tr>
+                        </div>
 
-                                </tr>
 
-                            </tbody>
-                        </table>
+                        <!-- PLAYER 2 STATISTICS -->
+
+                        <h6 id="legacyPlayer2Name" class="mb-2"></h6>
+
+                        <div class="table-responsive mb-4">
+
+                            <table class="table table-bordered table-striped">
+
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Pokemon</th>
+                                        <th>Kills</th>
+                                        <th>Deaths</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="legacyDetailTbody2">
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- RESULTS -->
+                        <div id="legacyDetailResult">
+
+                        </div>
+
+                        <!-- REPLAY -->
+
+                        <div id="legacyDetailReplay"></div>
 
                     </div>
 

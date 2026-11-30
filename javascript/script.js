@@ -2236,55 +2236,59 @@ let legacyMatchData = {
 // STEP 1: SELECT TEAMS
 // ===================================
 
-selectLegacyTeamsBtn.addEventListener('click', () => {
+if(selectLegacyTeamsBtn)
+{
+    selectLegacyTeamsBtn.addEventListener('click', () => {
 
-    const seasonId = legacySeasonSelect.value;
-    const player1Id = player1Select.value;
-    const player2Id = player2Select.value;
+        const seasonId = legacySeasonSelect.value;
+        const player1Id = player1Select.value;
+        const player2Id = player2Select.value;
 
-    // Validate season
-    if (!seasonId) {
-        alert("Please select a season.");
-        return;
-    }
+        // Validate season
+        if (!seasonId) {
+            alert("Please select a season.");
+            return;
+        }
 
-    // Validate players
-    if (!player1Id || !player2Id) {
-        alert("Please select both players.");
-        return;
-    }
+        // Validate players
+        if (!player1Id || !player2Id) {
+            alert("Please select both players.");
+            return;
+        }
 
-    // Prevent selecting the same player twice
-    if (player1Id === player2Id) {
-        alert("Please select two different players.");
-        return;
-    }
+        // Prevent selecting the same player twice
+        if (player1Id === player2Id) {
+            alert("Please select two different players.");
+            return;
+        }
 
-    // Store selected information
-    legacyMatchData.seasonId = seasonId;
+        // Store selected information
+        legacyMatchData.seasonId = seasonId;
 
-    legacyMatchData.player1 = {
-        id: player1Id,
-        name: player1Select.options[player1Select.selectedIndex].text
-    };
+        legacyMatchData.player1 = {
+            id: player1Id,
+            name: player1Select.options[player1Select.selectedIndex].text
+        };
 
-    legacyMatchData.player2 = {
-        id: player2Id,
-        name: player2Select.options[player2Select.selectedIndex].text
-    };
+        legacyMatchData.player2 = {
+            id: player2Id,
+            name: player2Select.options[player2Select.selectedIndex].text
+        };
 
-    // Update roster headings
-    document.getElementById('rosterPlayer1Name').textContent =
-        legacyMatchData.player1.name;
+        // Update roster headings
+        document.getElementById('rosterPlayer1Name').textContent =
+            legacyMatchData.player1.name;
 
-    document.getElementById('rosterPlayer2Name').textContent =
-        legacyMatchData.player2.name;
+        document.getElementById('rosterPlayer2Name').textContent =
+            legacyMatchData.player2.name;
 
-    // Move to roster selection
-    legacyTeamSelection.classList.add('d-none');
-    legacyRosterSelection.classList.remove('d-none');
+        // Move to roster selection
+        legacyTeamSelection.classList.add('d-none');
+        legacyRosterSelection.classList.remove('d-none');
 
-});
+    });
+}
+
 
 
 
@@ -2361,25 +2365,31 @@ const pokemonSearch2 = document.getElementById('pokemonSearch2');
 const pokemonResults1 = document.getElementById('pokemonResults1');
 const pokemonResults2 = document.getElementById('pokemonResults2');
 
+if(pokemonSearch1)
+{
+    pokemonSearch1.addEventListener('input', () => {
 
-pokemonSearch1.addEventListener('input', () => {
+        searchPokemon(
+            pokemonSearch1.value.trim(),
+            pokemonResults1
+        );
 
-    searchPokemon(
-        pokemonSearch1.value.trim(),
-        pokemonResults1
-    );
+    });
 
-});
+}
 
+if(pokemonSearch2)
+{
+    pokemonSearch2.addEventListener('input', () => {
 
-pokemonSearch2.addEventListener('input', () => {
+        searchPokemon(
+            pokemonSearch2.value.trim(),
+            pokemonResults2
+        );
 
-    searchPokemon(
-        pokemonSearch2.value.trim(),
-        pokemonResults2
-    );
+    });
 
-});
+}
 
 
 
@@ -2524,37 +2534,41 @@ function escapeHTML(value) {
 const continueLegacyStatsBtn = document.getElementById('continueLegacyStats');
 const legacyMatchStats = document.getElementById('legacyMatchStats');
 
-continueLegacyStatsBtn.addEventListener('click', () => {
+if(continueLegacyStatsBtn)
+{
+    continueLegacyStatsBtn.addEventListener('click', () => {
 
-    const roster1 = legacyMatchData.roster1;
-    const roster2 = legacyMatchData.roster2;
+        const roster1 = legacyMatchData.roster1;
+        const roster2 = legacyMatchData.roster2;
 
-    // Validate both rosters
-    if (roster1.length === 0 || roster2.length === 0) {
-        alert("Both players must have at least one Pokémon.");
-        return;
-    }
+        // Validate both rosters
+        if (roster1.length === 0 || roster2.length === 0) {
+            alert("Both players must have at least one Pokémon.");
+            return;
+        }
 
-    // Generate statistics inputs
-    renderPokemonStats(true);
-    renderPokemonStats(false);
+        // Generate statistics inputs
+        renderPokemonStats(true);
+        renderPokemonStats(false);
 
-    // Update player headings
-    document.getElementById('statsPlayer1Name').textContent =
-        legacyMatchData.player1.name;
+        // Update player headings
+        document.getElementById('statsPlayer1Name').textContent =
+            legacyMatchData.player1.name;
 
-    document.getElementById('statsPlayer2Name').textContent =
-        legacyMatchData.player2.name;
+        document.getElementById('statsPlayer2Name').textContent =
+            legacyMatchData.player2.name;
 
-    // Populate winner dropdown
-    populateLegacyWinnerDropdown();
+        // Populate winner dropdown
+        populateLegacyWinnerDropdown();
 
-    // Move to statistics section
-    legacyRosterSelection.classList.add('d-none');
-    legacyMatchStats.classList.remove('d-none');
+        // Move to statistics section
+        legacyRosterSelection.classList.add('d-none');
+        legacyMatchStats.classList.remove('d-none');
 
-});
+    });
 
+
+}
 
 // ===================================
 // GENERATE POKEMON STAT INPUTS
@@ -2657,13 +2671,17 @@ function renderPokemonStats(isPlayer1) {
 
 const prevLegacyRosterBtn = document.getElementById('prevLegacyRoster');
 
-prevLegacyRosterBtn.addEventListener('click', () => {
+if(prevLegacyRosterBtn)
+{
+    prevLegacyRosterBtn.addEventListener('click', () => {
 
-    legacyMatchStats.classList.add('d-none');
-    legacyRosterSelection.classList.remove('d-none');
+        legacyMatchStats.classList.add('d-none');
+        legacyRosterSelection.classList.remove('d-none');
 
-});
+        });
 
+
+}
 
 
 
@@ -2706,117 +2724,269 @@ function populateLegacyWinnerDropdown() {
 
 const submitLegacyMatchBtn = document.getElementById('submitLegacyMatch');
 
-submitLegacyMatchBtn.addEventListener('click', async () => {
+if(submitLegacyMatchBtn)
+{
+    submitLegacyMatchBtn.addEventListener('click', async () => {
 
-    // Get winner and replay
-    const winnerId = document.getElementById('legacyMatchResult').value;
-    const replayUrl = document.getElementById('legacyMatchReplay').value.trim();
+        // Get winner and replay
+        const winnerId = document.getElementById('legacyMatchResult').value;
+        const replayUrl = document.getElementById('legacyMatchReplay').value.trim();
 
-    // Validate winner
-    if (!winnerId) {
-        alert("Please select a match winner.");
-        return;
-    }
-
-    // Validate statistics
-    const allPokemon = [
-        ...legacyMatchData.roster1,
-        ...legacyMatchData.roster2
-    ];
-
-    for (const pokemon of allPokemon) {
-
-        if (
-            pokemon.kills === '' ||
-            pokemon.deaths === '' ||
-            !Number.isInteger(Number(pokemon.kills)) ||
-            !Number.isInteger(Number(pokemon.deaths)) ||
-            Number(pokemon.kills) < 0 ||
-            Number(pokemon.deaths) < 0
-        ) {
-            alert(`Please enter valid kills and deaths for ${pokemon.name}.`);
+        // Validate winner
+        if (!winnerId) {
+            alert("Please select a match winner.");
             return;
         }
-    }
 
-    // Update match data
-    legacyMatchData.result = winnerId;
-    legacyMatchData.replay = replayUrl;
+        // Validate statistics
+        const allPokemon = [
+            ...legacyMatchData.roster1,
+            ...legacyMatchData.roster2
+        ];
 
-    // Prevent multiple submissions
-    submitLegacyMatchBtn.disabled = true;
-    submitLegacyMatchBtn.textContent = "Saving...";
+        for (const pokemon of allPokemon) {
 
-    try {
-
-        const response = await fetch('submit_legacy_match.php', {
-
-            method: 'POST',
-
-            headers: {
-                'Content-Type': 'application/json'
-            },
-
-            body: JSON.stringify(legacyMatchData)
-
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-            throw new Error(result.message || "Failed to save match.");
+            if (
+                pokemon.kills === '' ||
+                pokemon.deaths === '' ||
+                !Number.isInteger(Number(pokemon.kills)) ||
+                !Number.isInteger(Number(pokemon.deaths)) ||
+                Number(pokemon.kills) < 0 ||
+                Number(pokemon.deaths) < 0
+            ) {
+                alert(`Please enter valid kills and deaths for ${pokemon.name}.`);
+                return;
+            }
         }
 
-        alert(`Match successfully saved! Match ID: ${result.matchId}`);
+        // Update match data
+        legacyMatchData.result = winnerId;
+        legacyMatchData.replay = replayUrl;
 
-        // Reset rosters and match information
-        legacyMatchData = {
-            seasonId: legacySeasonSelect.value,
-            player1: null,
-            player2: null,
-            roster1: [],
-            roster2: [],
-            result: null,
-            replay: ""
-        };
+        // Prevent multiple submissions
+        submitLegacyMatchBtn.disabled = true;
+        submitLegacyMatchBtn.textContent = "Saving...";
 
-        // Clear player selections
-        player1Select.value = "";
-        player2Select.value = "";
+        try {
 
-        // Clear displays
-        document.getElementById('selectedRoster1').innerHTML = "";
-        document.getElementById('selectedRoster2').innerHTML = "";
+            const response = await fetch('submit_legacy_match.php', {
 
-        document.getElementById('legacyTeam1Stats').innerHTML = "";
-        document.getElementById('legacyTeam2Stats').innerHTML = "";
+                method: 'POST',
 
-        document.getElementById('legacyMatchResult').value = "";
-        document.getElementById('legacyMatchReplay').value = "";
+                headers: {
+                    'Content-Type': 'application/json'
+                },
 
-        pokemonSearch1.value = "";
-        pokemonSearch2.value = "";
+                body: JSON.stringify(legacyMatchData)
 
-        pokemonResults1.innerHTML = "";
-        pokemonResults2.innerHTML = "";
+            });
 
-        // Return to player selection
-        legacyMatchStats.classList.add('d-none');
-        legacyTeamSelection.classList.remove('d-none');
+            const result = await response.json();
 
-    } catch (error) {
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Failed to save match.");
+            }
 
-        console.error(error);
-        alert(error.message);
+            alert(`Match successfully saved! Match ID: ${result.matchId}`);
 
-    } finally {
+            // Reset rosters and match information
+            legacyMatchData = {
+                seasonId: legacySeasonSelect.value,
+                player1: null,
+                player2: null,
+                roster1: [],
+                roster2: [],
+                result: null,
+                replay: ""
+            };
 
-        submitLegacyMatchBtn.disabled = false;
-        submitLegacyMatchBtn.textContent = "Submit Match";
+            // Clear player selections
+            player1Select.value = "";
+            player2Select.value = "";
 
-    }
+            // Clear displays
+            document.getElementById('selectedRoster1').innerHTML = "";
+            document.getElementById('selectedRoster2').innerHTML = "";
+
+            document.getElementById('legacyTeam1Stats').innerHTML = "";
+            document.getElementById('legacyTeam2Stats').innerHTML = "";
+
+            document.getElementById('legacyMatchResult').value = "";
+            document.getElementById('legacyMatchReplay').value = "";
+
+            pokemonSearch1.value = "";
+            pokemonSearch2.value = "";
+
+            pokemonResults1.innerHTML = "";
+            pokemonResults2.innerHTML = "";
+
+            // Return to player selection
+            legacyMatchStats.classList.add('d-none');
+            legacyTeamSelection.classList.remove('d-none');
+
+        } catch (error) {
+
+            console.error(error);
+            alert(error.message);
+
+        } finally {
+
+            submitLegacyMatchBtn.disabled = false;
+            submitLegacyMatchBtn.textContent = "Submit Match";
+
+        }
+
+    });
+
+
+
+}
+
+
+
+// -------------------------------------------------
+// -------------LEGACY: GET MATCH DETAIL-----------
+// -------------------------------------------------
+
+// I questioned why I was using this method instead of just putting php straight into legacy user stat.
+// I'm using this because this will retrieve data one at a time oppose to loading up all the data on page load.
+
+document.querySelectorAll('.view-match').forEach(button => {
+
+    button.addEventListener('click', async function () {
+
+        const matchId = this.dataset.matchId;
+
+        const content = document.getElementById('matchDetailsContent');
+
+        const legacyDetailTbody1 = document.getElementById('legacyDetailTbody1');
+        const legacyDetailTbody2 = document.getElementById('legacyDetailTbody2');
+        const legacyDetailReplay = document.getElementById('legacyDetailReplay');
+        const legacyDetailResult = document.getElementById('legacyDetailResult');
+        
+
+        // RESET MODAL
+        legacyDetailReplay.textContent = '';
+        legacyDetailTbody1.innerHTML = '';
+        legacyDetailTbody2.innerHTML = '';
+        legacyDetailResult.innerHTML = '';
+        
+
+        try {
+
+            const response = await fetch(
+                `api/legacyInfo/get-match-details.php?match_id=${matchId}`
+            );
+
+            const match = await response.json();
+
+            if (match.error) {
+                content.textContent = match.error;
+                return;
+            }
+
+
+            
+            // ======================================
+            // DISPLAY TEAM NAMES
+            // ======================================
+
+            document.getElementById('legacyPlayer1Name').textContent =
+                match.player1_name;
+
+            document.getElementById('legacyPlayer2Name').textContent =
+                match.player2_name;
+
+
+            // ======================================
+            // CLEAR PREVIOUS STATISTICS
+            // ======================================
+
+            legacyDetailTbody1.innerHTML = '';
+            legacyDetailTbody2.innerHTML = '';
+
+
+            // ======================================
+            // DISPLAY PLAYER 1 STATISTICS
+            // ======================================
+
+            const player1Stats = (match.stats || []).filter(stat =>
+                Number(stat.player_id) === Number(match.player1)
+            );
+
+            player1Stats.forEach(stat => {
+
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${escapeHTML(stat.pokemon_name)} (${escapeHTML(stat.pokemon_form)})</td>
+                    <td>${Number(stat.kills ?? 0)}</td>
+                    <td>${Number(stat.deaths ?? 0)}</td>
+                `;
+
+                legacyDetailTbody1.appendChild(row);
+
+            });
+
+
+            // ======================================
+            // DISPLAY PLAYER 2 STATISTICS
+            // ======================================
+
+            const player2Stats = (match.stats || []).filter(stat =>
+                Number(stat.player_id) === Number(match.player2)
+            );
+
+            player2Stats.forEach(stat => {
+
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${escapeHTML(stat.pokemon_name)} (${escapeHTML(stat.pokemon_form)})</td>
+                    <td>${Number(stat.kills ?? 0)}</td>
+                    <td>${Number(stat.deaths ?? 0)}</td>
+                `;
+
+                legacyDetailTbody2.appendChild(row);
+
+            });
+
+            legacyDetailResult.innerHTML = `
+                <p>Winner: ${escapeHTML(match.result_name)}</p>
+            `;
+                        
+
+             if (match.match_replay) 
+            {
+                legacyDetailReplay.innerHTML = `
+                    <a href="${match.match_replay}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary">
+                        View Replay
+                    </a>
+                `;
+            } 
+            else 
+            {
+                legacyDetailReplay.textContent = 'No replay available';
+            }
+
+
+        } catch (error) {
+
+            content.textContent = 'Unable to load match details.';
+
+            console.error(error);
+
+        }
+
+    });
 
 });
+
+
+
 
 
 
@@ -2867,53 +3037,7 @@ document.querySelectorAll('.competitor-status').forEach(select => {
 
 
 
-// -------------------------------------------------
-// -------------LEGACY: GET MATCH DETAIL-----------
-// -------------------------------------------------
 
-document.querySelectorAll('.view-match').forEach(button => {
-
-    button.addEventListener('click', async function () {
-
-        const matchId = this.dataset.matchId;
-
-        const content = document.getElementById('matchDetailsContent');
-
-        content.innerHTML = `
-            <p class="text-center">Loading match details...</p>
-        `;
-
-        try {
-
-            const response = await fetch(
-                `api/legacyInfo/get-match-details.php?match_id=${matchId}`
-            );
-
-            const match = await response.json();
-
-            if (match.error) {
-                content.textContent = match.error;
-                return;
-            }
-
-            content.innerHTML = `
-                <h5>Match #${match.id}</h5>
-                <p>Season ID: ${match.season_id}</p>
-                <p>Result: ${match.result}</p>
-                <p>Replay: ${match.match_replay ?? 'No replay available'}</p>
-            `;
-
-        } catch (error) {
-
-            content.textContent = 'Unable to load match details.';
-
-            console.error(error);
-
-        }
-
-    });
-
-});
 
 
 // -------------------------------------------------
