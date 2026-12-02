@@ -281,50 +281,61 @@
 
                         <!-- PLAYER 1 STATISTICS -->
 
-                        <h6 id="legacyPlayer1Name" class="mb-2"></h6>
+                        <div class="row">
 
-                        <div class="table-responsive mb-4">
+                            <div class="col-12 col-lg-6">
 
-                            <table class="table table-bordered table-striped">
+                                <h6 id="legacyPlayer1Name" class="mb-2"></h6>
 
-                                <thead class="table-dark">
-                                    <tr>
-                                        <th>Pokemon</th>
-                                        <th>Kills</th>
-                                        <th>Deaths</th>
-                                    </tr>
-                                </thead>
+                                <div class="table-responsive mb-4">
 
-                                <tbody id="legacyDetailTbody1">
+                                    <table class="table table-bordered table-striped">
 
-                                </tbody>
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Pokemon</th>
+                                                <th>Kills</th>
+                                                <th>Deaths</th>
+                                            </tr>
+                                        </thead>
 
-                            </table>
+                                        <tbody id="legacyDetailTbody1">
 
-                        </div>
+                                        </tbody>
 
+                                    </table>
 
-                        <!-- PLAYER 2 STATISTICS -->
+                                </div>
+                            
+                            </div>
 
-                        <h6 id="legacyPlayer2Name" class="mb-2"></h6>
+                            <!-- PLAYER 2 STATISTICS -->
 
-                        <div class="table-responsive mb-4">
+                            <div class="col-12 col-lg-6">
 
-                            <table class="table table-bordered table-striped">
+                                <h6 id="legacyPlayer2Name" class="mb-2"></h6>
 
-                                <thead class="table-dark">
-                                    <tr>
-                                        <th>Pokemon</th>
-                                        <th>Kills</th>
-                                        <th>Deaths</th>
-                                    </tr>
-                                </thead>
+                                <div class="table-responsive mb-4">
 
-                                <tbody id="legacyDetailTbody2">
+                                    <table class="table table-bordered table-striped">
 
-                                </tbody>
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Pokemon</th>
+                                                <th>Kills</th>
+                                                <th>Deaths</th>
+                                            </tr>
+                                        </thead>
 
-                            </table>
+                                        <tbody id="legacyDetailTbody2">
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
