@@ -158,7 +158,7 @@
 
                     <div class="table-responsive">
 
-                        <table class="table table-striped table-hover table-bordered align-middle">
+                        <table class="table table-striped table-hover table-bordered text-center align-middle">
 
                             <thead class="table-dark">
                                 <tr>
@@ -212,7 +212,7 @@
 
                     <div class="table-responsive">
 
-                        <table class="table table-striped table-hover table-bordered align-middle">
+                        <table class="table table-striped table-hover text-center table-bordered align-middle">
                             
                             <thead class="table-dark ">
 
@@ -236,11 +236,11 @@
                                     <td><?= $match['player2'] ?></td>
                                     <td><?= $match['result'] ?></td>
                                     <td><?= $match['season_name'] ?></td>
-                                    <td>
+                                    <td class="d-flex justify-content-center">
                                         <button data-match-id="<?= (int)$match['id'] ?>"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#matchDetailsModal"
-                                                class="view-match btn btn-primary btn-sm rounded-0">
+                                                class="view-match w-100 btn btn-primary btn-sm rounded-0">
                                                 View Details
                                         </button>
                                     </td>

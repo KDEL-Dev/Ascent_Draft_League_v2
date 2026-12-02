@@ -2891,11 +2891,19 @@ document.querySelectorAll('.view-match').forEach(button => {
             // DISPLAY TEAM NAMES
             // ======================================
 
-            document.getElementById('legacyPlayer1Name').textContent =
-                match.player1_name;
+            const player1Winner = Number(match.result) === Number(match.player1);
 
-            document.getElementById('legacyPlayer2Name').textContent =
-                match.player2_name;
+            document.getElementById('legacyPlayer1Name').innerHTML = `
+                ${escapeHTML(match.player1_name)}
+                ${player1Winner ? '<span class="badge bg-success ms-2">Winner</span>' : ''}
+            `;
+
+            const player2Winner = Number(match.result) === Number(match.player2);
+
+            document.getElementById('legacyPlayer2Name').innerHTML = `
+                ${escapeHTML(match.player2_name)}
+                ${player2Winner ? '<span class="badge bg-success ms-2">Winner</span>' : ''}
+            `;
 
 
             // ======================================
