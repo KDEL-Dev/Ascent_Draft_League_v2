@@ -2842,6 +2842,43 @@ if(submitLegacyMatchBtn)
 
 }
 
+// ================================
+//  LEGACY MATCH STATS - FILTERS
+// ================================
+
+
+const playerFilter = document.getElementById('playerFilter');
+
+if (playerFilter) {
+
+    playerFilter.addEventListener('change', function () {
+
+        const selectedPlayer = this.value;
+
+        const matchRows = document.querySelectorAll(
+            'table tbody tr[data-player1]'
+        );
+
+        matchRows.forEach(row => {
+
+            const player1 = row.dataset.player1;
+            const player2 = row.dataset.player2;
+
+            if (
+                selectedPlayer === '' ||
+                player1 === selectedPlayer ||
+                player2 === selectedPlayer
+            ) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+
+        });
+
+    });
+
+}
 
 
 // -------------------------------------------------

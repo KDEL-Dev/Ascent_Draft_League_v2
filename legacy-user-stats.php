@@ -75,6 +75,8 @@
 
     $matchHistorySql =" SELECT
                         lmi.id,
+                        lmi.player1 AS player1_id,
+                        lmi.player2 AS player2_id,
                         seasons.season_name,
                         lu1.team_name AS player1,
                         lu2.team_name AS player2,
@@ -208,7 +210,68 @@
 
                 <div>
 
-                    <h2 class="fs-5 mb-3">Match History</h2>
+                    <h2 class="fs-5 mb-3 py-3 border-top border-bottom">Match History</h2>
+
+                    
+
+                    <div class="my-3 row">
+
+                        <div class="col-12 col-md-4">
+
+                            <label for="playerFilter">Player:</label>
+
+                            <select name="playerFilter" id="playerFilter" class="form-select">
+
+                                <option value="">All Players</option>
+
+                                <?php foreach ($legacyStats as $player): ?>
+
+                                    <option value="<?= (int)$player['id'] ?>">
+
+                                        <?= htmlspecialchars($player['team_name']) ?>
+
+                                    </option>
+
+                                <?php endforeach ?>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            
+                            <label for="">Player:</label>
+
+                            <select name="" id="" class="form-select">
+
+                                <option value="">All Seasons</option>
+
+                                <?php foreach ($matchHistory as $seasonNum): ?>
+
+                                    <option value="<?= (int)$seasonNum['season_name'] ?>">
+
+                                    </option>
+
+                                <?php endforeach ?>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            
+                            <label for="">Replay:</label>
+
+                            <select name="" id="" class="form-select">
+
+                                <option value="">All Replays</option>
+
+                            </select>
+
+                        </div>
+                    
+                    </div>
+                    
 
                     <div class="table-responsive">
 
@@ -230,24 +293,29 @@
                             <tbody>
                                 <?php foreach($matchHistory as $match): ?>
 
-                                <tr>
-                                    <td><?= $match['id'] ?></td>
-                                    <td><?= $match['player1'] ?></td>
-                                    <td><?= $match['player2'] ?></td>
-                                    <td><?= $match['result'] ?></td>
-                                    <td><?= $match['season_name'] ?></td>
-                                    <td class="d-flex justify-content-center">
-                                        <button data-match-id="<?= (int)$match['id'] ?>"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#matchDetailsModal"
-                                                class="view-match w-100 btn btn-primary btn-sm rounded-0">
-                                                View Details
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <a href="<?= $match['match_replay'] ?>" target="_blank" class="link-primary"><?= $match['match_replay'] ?></a>
-                                    </td>
-                                </tr>
+                                    <tr
+                                        data-player1="<?= (int)$match['player1_id'] ?>"
+                                        data-player2="<?= (int)$match['player2_id'] ?>"
+                                    >
+
+                                    
+                                        <td><?= $match['id'] ?></td>
+                                        <td><?= $match['player1'] ?></td>
+                                        <td><?= $match['player2'] ?></td>
+                                        <td><?= $match['result'] ?></td>
+                                        <td><?= $match['season_name'] ?></td>
+                                        <td class="d-flex justify-content-center">
+                                            <button data-match-id="<?= (int)$match['id'] ?>"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#matchDetailsModal"
+                                                    class="view-match w-100 btn btn-primary btn-sm rounded-0">
+                                                    View Details
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <a href="<?= $match['match_replay'] ?>" target="_blank" class="link-primary"><?= $match['match_replay'] ?></a>
+                                        </td>
+                                    </tr>
 
                                 <?php endforeach ?>
 
