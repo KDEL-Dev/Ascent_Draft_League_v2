@@ -2960,7 +2960,7 @@ document.querySelectorAll('.view-match').forEach(button => {
             });
 
             legacyDetailResult.innerHTML = `
-                <p>Winner: ${escapeHTML(match.result_name)}</p>
+                <h5 class='mb-0 d-flex justify-content-center align-items-center'>Winner: ${escapeHTML(match.result_name)}</h5>
             `;
                         
 
@@ -2970,7 +2970,7 @@ document.querySelectorAll('.view-match').forEach(button => {
                     <a href="${match.match_replay}"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="btn btn-primary">
+                       class="px-3 btn btn-primary d-flex justify-content-center align-items-center">
                         View Replay
                     </a>
                 `;

@@ -339,15 +339,18 @@
 
                         </div>
 
-                        <!-- RESULTS -->
-                        <div id="legacyDetailResult">
+                        <div class="p-2 d-flex">
+                            <!-- RESULTS -->
+                            <div id="legacyDetailResult" class="mb-0 alert alert-success">
+
+                            </div>
+
+                            <!-- REPLAY -->
+
+                            <div id="legacyDetailReplay" class="mx-3 d-flex align-items-stretch"></div>
 
                         </div>
-
-                        <!-- REPLAY -->
-
-                        <div id="legacyDetailReplay"></div>
-
+                        
                     </div>
 
                 </div>
