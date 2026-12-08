@@ -126,7 +126,7 @@
     <main>
         <div class="container p-3 bg-white">
 
-            <div class="w-100 justify-self-start">
+            <div class="w-100 d-flex justify-content-between">
             
                 <!-- <a href="<?= BASE_URL ?>index.php" class="btn btn-secondary">Back</a> -->
 
@@ -135,28 +135,54 @@
                     <i class="backBtn fa-solid fa-arrow-left fa-2x"></i>
 
                 </a>
+
+                <!-- This will be buttons/controls for stats -->
+                <a href="admin/new-match-entry.php" class="ms-auto btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    New Entry
+                </a> 
              
             </div> 
 
             <h1 class="fs-3 text-center">Legacy Stats</h1>   
             
             
+            
         </div>
         <div class="container p-3 bg-white">
 
+            
              <div class="border-top">
 
-                <div class="py-3 border-bottom">
-                    <!-- This will be buttons/controls for stats -->
-                     <a href="admin/new-match-entry.php" class="ms-auto btn btn-primary">
-                        <i class="fa-solid fa-plus"></i>
-                        New Entry
-                    </a> 
+                <div class="mx-5 my-3 btn-group d-flex justify-content-center" role="group">
+
+                    <input type="radio"
+                        class="btn-check"
+                        name="legacyPage"
+                        id="lsPlayerStatsBtn"
+                        autocomplete="off"
+                        checked>
+
+                    <label for="lsPlayerStatsBtn" class="btn btn-outline-primary">
+                        Player Statistics
+                    </label>
+
+
+                    <input type="radio"
+                        class="btn-check"
+                        name="legacyPage"
+                        id="lsMatchHistoryBtn"
+                        autocomplete="off">
+
+                    <label for="lsMatchHistoryBtn" class="btn btn-outline-primary">
+                        Match History
+                    </label>
+
                 </div>
+                
+                <div id="lsPlayerStatistics" class="py-3">
 
-                <div class="py-3">
-
-                    <h2 class="fs-5 mb-3">Player Statistics</h2>
+                    <h2 class="fs-5 mb-3 text-center">Player Statistics</h2>
 
                     <div class="table-responsive">
 
@@ -208,15 +234,13 @@
                     </div>
                 </div>
 
-                <div>
+                <div id="lsMatchHistory" class="d-none">
 
                     <h2 class="fs-5 mb-3 py-3 border-top border-bottom">Match History</h2>
 
-                    
-
                     <div class="my-3 row">
 
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-3">
 
                             <label for="playerFilter">Player:</label>
 
@@ -238,9 +262,9 @@
 
                         </div>
 
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-3">
                             
-                            <label for="">Player:</label>
+                            <label for="">Season:</label>
 
                             <select name="" id="" class="form-select">
 
@@ -258,7 +282,7 @@
 
                         </div>
 
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-3">
                             
                             <label for="">Replay:</label>
 

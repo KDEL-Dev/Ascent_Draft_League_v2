@@ -2838,9 +2838,36 @@ if(submitLegacyMatchBtn)
 
     });
 
-
-
 }
+
+
+// ================================
+//  LEGACY STATS
+// ================================
+
+// Page Buttons
+const lsPlayerStatsBtn = document.getElementById('lsPlayerStatsBtn');
+const lsMatchHistoryBtn = document.getElementById('lsMatchHistoryBtn');
+
+// Legacy Stat Pages
+const lsPlayerStatistics = document.getElementById('lsPlayerStatistics');
+const lsMatchHistory = document.getElementById('lsMatchHistory');
+
+
+lsPlayerStatsBtn.addEventListener("click", function(){
+    
+    lsMatchHistory.classList.add("d-none")
+    lsPlayerStatistics.classList.remove("d-none");
+
+})
+
+lsMatchHistoryBtn.addEventListener("click", function(){
+    
+    lsPlayerStatistics.classList.add("d-none")
+    lsMatchHistory.classList.remove("d-none");
+
+})
+
 
 // ================================
 //  LEGACY MATCH STATS - FILTERS
