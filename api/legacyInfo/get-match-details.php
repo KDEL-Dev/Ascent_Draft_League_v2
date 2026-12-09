@@ -52,6 +52,7 @@ if (!$match) {
 
 
 $statsSql = "SELECT
+                lms.id AS id,
                 lms.player_id,
                 lu.team_name,
 

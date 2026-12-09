@@ -77,6 +77,7 @@
                         lmi.id,
                         lmi.player1 AS player1_id,
                         lmi.player2 AS player2_id,
+                        lmi.season_id,
                         seasons.season_name,
                         lu1.team_name AS player1,
                         lu2.team_name AS player2,
@@ -240,6 +241,7 @@
 
                     <div class="my-3 row">
 
+                        <!-- Player Filter -->
                         <div class="col-12 col-md-3">
 
                             <label for="playerFilter">Player:</label>
@@ -262,40 +264,51 @@
 
                         </div>
 
+                        <!-- Season Filter -->
                         <div class="col-12 col-md-3">
-                            
-                            <label for="">Season:</label>
 
-                            <select name="" id="" class="form-select">
+                            <label for="seasonFilter">Season:</label>
+
+                            <select name="seasonFilter" id="seasonFilter" class="form-select">
 
                                 <option value="">All Seasons</option>
 
-                                <?php foreach ($matchHistory as $seasonNum): ?>
+                                <?php
+                                    $seasons = [];
 
-                                    <option value="<?= (int)$seasonNum['season_name'] ?>">
+                                    foreach ($matchHistory as $match) {
+                                        $seasons[$match['season_id']] = $match['season_name'];
+                                    }
 
+                                    foreach ($seasons as $seasonId => $seasonName):
+                                ?>
+
+                                    <option value="<?= (int)$seasonId ?>">
+                                        <?= htmlspecialchars($seasonName) ?>
                                     </option>
 
-                                <?php endforeach ?>
+                                <?php endforeach; ?>
 
                             </select>
 
                         </div>
 
+                        <!-- Replay Filter -->
                         <div class="col-12 col-md-3">
-                            
-                            <label for="">Replay:</label>
 
-                            <select name="" id="" class="form-select">
+                            <label for="replayFilter">Replay:</label>
 
-                                <option value="">All Replays</option>
+                            <select name="replayFilter" id="replayFilter" class="form-select">
+
+                                <option value="">All Matches</option>
+                                <option value="yes">Replay</option>
+                                <option value="no">No Replay</option>
 
                             </select>
 
                         </div>
                     
                     </div>
-                    
 
                     <div class="table-responsive">
 
@@ -320,6 +333,8 @@
                                     <tr
                                         data-player1="<?= (int)$match['player1_id'] ?>"
                                         data-player2="<?= (int)$match['player2_id'] ?>"
+                                        data-season="<?= (int)$match['season_id'] ?>"
+                                        data-replay="<?= !empty($match['match_replay']) ? 'yes' : 'no' ?>"
                                     >
 
                                     
@@ -361,7 +376,7 @@
                 <div class="modal-content">
 
                     <div class="modal-header">
-                        <h5 class="modal-title">Match Details</h5>
+                        <h5 id="legacyMatchTitle" class="modal-title">Match Details</h5>
 
                         <button type="button"
                                 class="btn-close"
@@ -441,7 +456,43 @@
 
                             <div id="legacyDetailReplay" class="mx-3 d-flex align-items-stretch"></div>
 
+                            
+                            
+
                         </div>
+                        
+                    </div>
+
+                    <!-- modal footer -->
+                    <div class="modal-footer w-100 d-flex justify-content-between">
+                        
+                        <div>
+                            <button class="btn btn-danger">Delete Matchup</button>
+                        </div>
+
+                        <div>
+                            <button type="button"
+                                id="editLegacyMatchBtn"
+                                class="btn btn-warning">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                Edit
+                            </button>
+
+                            <button type="button"
+                                    id="saveLegacyMatchBtn"
+                                    class="btn btn-success d-none">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Changes
+                            </button>
+
+                            <button type="button"
+                                    id="cancelLegacyEditBtn"
+                                    class="btn btn-secondary d-none">
+                                Cancel
+                            </button>
+
+                        </div>
+                        
                         
                     </div>
 

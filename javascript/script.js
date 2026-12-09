@@ -2853,20 +2853,23 @@ const lsMatchHistoryBtn = document.getElementById('lsMatchHistoryBtn');
 const lsPlayerStatistics = document.getElementById('lsPlayerStatistics');
 const lsMatchHistory = document.getElementById('lsMatchHistory');
 
-
-lsPlayerStatsBtn.addEventListener("click", function(){
+if(lsPlayerStatsBtn && lsMatchHistoryBtn)
+{
+    lsPlayerStatsBtn.addEventListener("click", function(){
     
-    lsMatchHistory.classList.add("d-none")
-    lsPlayerStatistics.classList.remove("d-none");
+        lsMatchHistory.classList.add("d-none")
+        lsPlayerStatistics.classList.remove("d-none");
 
-})
+    })
 
-lsMatchHistoryBtn.addEventListener("click", function(){
-    
-    lsPlayerStatistics.classList.add("d-none")
-    lsMatchHistory.classList.remove("d-none");
+    lsMatchHistoryBtn.addEventListener("click", function(){
+        
+        lsPlayerStatistics.classList.add("d-none")
+        lsMatchHistory.classList.remove("d-none");
 
-})
+    })
+
+}
 
 
 // ================================
@@ -2874,47 +2877,204 @@ lsMatchHistoryBtn.addEventListener("click", function(){
 // ================================
 
 
+// ================================
+// LEGACY MATCH HISTORY FILTERS
+// ================================
+
 const playerFilter = document.getElementById('playerFilter');
+const seasonFilter = document.getElementById('seasonFilter');
+const replayFilter = document.getElementById('replayFilter');
 
-if (playerFilter) {
 
-    playerFilter.addEventListener('change', function () {
+// FILTER MATCH HISTORY
+function filterMatchHistory() {
 
-        const selectedPlayer = this.value;
+    const selectedPlayer = playerFilter.value;
+    const selectedSeason = seasonFilter.value;
+    const selectedReplay = replayFilter.value;
 
-        const matchRows = document.querySelectorAll(
-            'table tbody tr[data-player1]'
-        );
+    const matchRows = document.querySelectorAll(
+        '#lsMatchHistory tbody tr[data-player1]'
+    );
 
-        matchRows.forEach(row => {
+    matchRows.forEach(row => {
 
-            const player1 = row.dataset.player1;
-            const player2 = row.dataset.player2;
+        const player1 = row.dataset.player1;
+        const player2 = row.dataset.player2;
+        const season = row.dataset.season;
+        const replay = row.dataset.replay;
 
-            if (
-                selectedPlayer === '' ||
-                player1 === selectedPlayer ||
-                player2 === selectedPlayer
-            ) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+        // PLAYER FILTER
+        const playerMatch =
+            selectedPlayer === '' ||
+            player1 === selectedPlayer ||
+            player2 === selectedPlayer;
 
-        });
+        // SEASON FILTER
+        const seasonMatch =
+            selectedSeason === '' ||
+            season === selectedSeason;
+
+        // REPLAY FILTER
+        const replayMatch =
+            selectedReplay === '' ||
+            replay === selectedReplay;
+
+
+        // SHOW OR HIDE MATCH
+        if (playerMatch && seasonMatch && replayMatch) {
+
+            row.classList.remove('d-none');
+
+        } else {
+
+            row.classList.add('d-none');
+
+        }
 
     });
 
 }
 
 
+// LISTEN FOR FILTER CHANGES
+
+if (playerFilter && seasonFilter && replayFilter) {
+
+    playerFilter.addEventListener('change', filterMatchHistory);
+
+    seasonFilter.addEventListener('change', filterMatchHistory);
+
+    replayFilter.addEventListener('change', filterMatchHistory);
+
+}
+
+// ===================================
+// CURRENT MATCH
+// ===================================
+
+let currentLegacyMatch = null;
+
+
 // -------------------------------------------------
 // -------------LEGACY: GET MATCH DETAIL-----------
 // -------------------------------------------------
 
+function renderLegacyMatchDetails(match) 
+    {
+        const legacyDetailTbody1 = document.getElementById('legacyDetailTbody1');
+        const legacyDetailTbody2 = document.getElementById('legacyDetailTbody2');
+
+        legacyDetailTbody1.innerHTML = '';
+        legacyDetailTbody2.innerHTML = '';
+
+        // ======================================
+        // DISPLAY TEAM NAMES
+        // ======================================
+
+        const player1Winner = Number(match.result) === Number(match.player1);
+        const player2Winner = Number(match.result) === Number(match.player2);
+
+        document.getElementById('legacyPlayer1Name').innerHTML = `
+            ${escapeHTML(match.player1_name)}
+            ${player1Winner ? '<span class="badge bg-success ms-2">Winner</span>' : ''}
+        `;
+
+        document.getElementById('legacyPlayer2Name').innerHTML = `
+            ${escapeHTML(match.player2_name)}
+            ${player2Winner ? '<span class="badge bg-success ms-2">Winner</span>' : ''}
+        `;
+
+        // Show teams in header
+        document.getElementById('legacyMatchTitle').textContent =
+            `Match Details: ${match.player1_name} vs ${match.player2_name}`;
+
+        // ======================================
+        // DISPLAY PLAYER STATISTICS
+        // ======================================
+
+        const player1Stats = (match.stats || []).filter(stat =>
+            Number(stat.player_id) === Number(match.player1)
+        );
+
+        const player2Stats = (match.stats || []).filter(stat =>
+            Number(stat.player_id) === Number(match.player2)
+        );
+
+
+        // ======================================
+        // CREATE STATISTIC ROWS
+        // ======================================
+
+        function createStatRow(stat) {
+
+            const row = document.createElement('tr');
+
+            row.dataset.statId = stat.id;
+
+            row.innerHTML = `
+                <td>${escapeHTML(stat.pokemon_name)} (${escapeHTML(stat.pokemon_form)})</td>
+
+                <td>
+                    <input type="number"
+                        class="form-control form-control-sm legacy-edit-kills"
+                        value="${Number(stat.kills ?? 0)}"
+                        min="0"
+                        step="1"
+                        disabled>
+                </td>
+
+                <td>
+                    <input type="number"
+                        class="form-control form-control-sm legacy-edit-deaths"
+                        value="${Number(stat.deaths ?? 0)}"
+                        min="0"
+                        step="1"
+                        disabled>
+                </td>
+            `;
+
+            return row;
+        }
+
+
+        // ======================================
+        // APPEND PLAYER 1 ROWS
+        // ======================================
+
+        player1Stats.forEach(stat => {
+
+            const row = createStatRow(stat);
+
+            legacyDetailTbody1.appendChild(row);
+
+        });
+
+
+        // ======================================
+        // APPEND PLAYER 2 ROWS
+        // ======================================
+
+        player2Stats.forEach(stat => {
+
+            const row = createStatRow(stat);
+
+            legacyDetailTbody2.appendChild(row);
+
+        });
+
+    }
+
+
+
+
+
 // I questioned why I was using this method instead of just putting php straight into legacy user stat.
 // I'm using this because this will retrieve data one at a time oppose to loading up all the data on page load.
 
+// ===================================
+// VIEW MATCH
+// ===================================
 document.querySelectorAll('.view-match').forEach(button => {
 
     button.addEventListener('click', async function () {
@@ -2923,24 +3083,24 @@ document.querySelectorAll('.view-match').forEach(button => {
 
         const content = document.getElementById('matchDetailsContent');
 
-        const legacyDetailTbody1 = document.getElementById('legacyDetailTbody1');
-        const legacyDetailTbody2 = document.getElementById('legacyDetailTbody2');
         const legacyDetailReplay = document.getElementById('legacyDetailReplay');
         const legacyDetailResult = document.getElementById('legacyDetailResult');
-        
 
-        // RESET MODAL
+        // Reset modal
         legacyDetailReplay.textContent = '';
-        legacyDetailTbody1.innerHTML = '';
-        legacyDetailTbody2.innerHTML = '';
         legacyDetailResult.innerHTML = '';
-        
+
+        toggleLegacyEditMode(false);
 
         try {
 
             const response = await fetch(
                 `api/legacyInfo/get-match-details.php?match_id=${matchId}`
             );
+
+            if (!response.ok) {
+                throw new Error('Failed to retrieve match details');
+            }
 
             const match = await response.json();
 
@@ -2949,101 +3109,36 @@ document.querySelectorAll('.view-match').forEach(button => {
                 return;
             }
 
+            // Store original match
+            currentLegacyMatch = match;
 
-            
-            // ======================================
-            // DISPLAY TEAM NAMES
-            // ======================================
+            // Render match details
+            renderLegacyMatchDetails(match);
 
-            const player1Winner = Number(match.result) === Number(match.player1);
-
-            document.getElementById('legacyPlayer1Name').innerHTML = `
-                ${escapeHTML(match.player1_name)}
-                ${player1Winner ? '<span class="badge bg-success ms-2">Winner</span>' : ''}
-            `;
-
-            const player2Winner = Number(match.result) === Number(match.player2);
-
-            document.getElementById('legacyPlayer2Name').innerHTML = `
-                ${escapeHTML(match.player2_name)}
-                ${player2Winner ? '<span class="badge bg-success ms-2">Winner</span>' : ''}
-            `;
-
-
-            // ======================================
-            // CLEAR PREVIOUS STATISTICS
-            // ======================================
-
-            legacyDetailTbody1.innerHTML = '';
-            legacyDetailTbody2.innerHTML = '';
-
-
-            // ======================================
-            // DISPLAY PLAYER 1 STATISTICS
-            // ======================================
-
-            const player1Stats = (match.stats || []).filter(stat =>
-                Number(stat.player_id) === Number(match.player1)
-            );
-
-            player1Stats.forEach(stat => {
-
-                const row = document.createElement('tr');
-
-                row.innerHTML = `
-                    <td>${escapeHTML(stat.pokemon_name)} (${escapeHTML(stat.pokemon_form)})</td>
-                    <td>${Number(stat.kills ?? 0)}</td>
-                    <td>${Number(stat.deaths ?? 0)}</td>
-                `;
-
-                legacyDetailTbody1.appendChild(row);
-
-            });
-
-
-            // ======================================
-            // DISPLAY PLAYER 2 STATISTICS
-            // ======================================
-
-            const player2Stats = (match.stats || []).filter(stat =>
-                Number(stat.player_id) === Number(match.player2)
-            );
-
-            player2Stats.forEach(stat => {
-
-                const row = document.createElement('tr');
-
-                row.innerHTML = `
-                    <td>${escapeHTML(stat.pokemon_name)} (${escapeHTML(stat.pokemon_form)})</td>
-                    <td>${Number(stat.kills ?? 0)}</td>
-                    <td>${Number(stat.deaths ?? 0)}</td>
-                `;
-
-                legacyDetailTbody2.appendChild(row);
-
-            });
-
+            // Display result
             legacyDetailResult.innerHTML = `
-                <h5 class='mb-0 d-flex justify-content-center align-items-center'>Winner: ${escapeHTML(match.result_name)}</h5>
+                <h5 class="mb-0 d-flex justify-content-center align-items-center">
+                    Winner: ${escapeHTML(match.result_name)}
+                </h5>
             `;
-                        
 
-             if (match.match_replay) 
-            {
+            // Display replay
+            if (match.match_replay) {
+
                 legacyDetailReplay.innerHTML = `
-                    <a href="${match.match_replay}"
+                    <a href="${escapeHTML(match.match_replay)}"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="px-3 btn btn-primary d-flex justify-content-center align-items-center">
                         View Replay
                     </a>
                 `;
-            } 
-            else 
-            {
-                legacyDetailReplay.textContent = 'No replay available';
-            }
 
+            } else {
+
+                legacyDetailReplay.textContent = 'No replay available';
+
+            }
 
         } catch (error) {
 
@@ -3058,17 +3153,194 @@ document.querySelectorAll('.view-match').forEach(button => {
 });
 
 
+// ===================================
+// LEGACY MATCH EDITING
+// ===================================
+
+const editLegacyMatchBtn = document.getElementById('editLegacyMatchBtn');
+const saveLegacyMatchBtn = document.getElementById('saveLegacyMatchBtn');
+const cancelLegacyEditBtn = document.getElementById('cancelLegacyEditBtn');
+
+
+function toggleLegacyEditMode(editing) 
+{
+
+    const inputs = document.querySelectorAll(
+        '#matchDetailsContent input[type="number"]'
+    );
+
+    inputs.forEach(input => {
+        input.disabled = !editing;
+    });
+
+    editLegacyMatchBtn.classList.toggle('d-none', editing);
+    saveLegacyMatchBtn.classList.toggle('d-none', !editing);
+    cancelLegacyEditBtn.classList.toggle('d-none', !editing);
+
+}
+
+
+// ===================================
+// EDIT
+// ===================================
+
+editLegacyMatchBtn.addEventListener('click', function() {
+
+    toggleLegacyEditMode(true);
+
+});
+
+
+// ===================================
+// CANCEL
+// ===================================
+
+cancelLegacyEditBtn.addEventListener('click', function() {
+
+    if (!currentLegacyMatch) return;
+
+    // Restore original statistics
+    renderLegacyMatchDetails(currentLegacyMatch);
+
+    // Exit edit mode
+    toggleLegacyEditMode(false);
+
+});
+
+
+// ===================================
+// ************* SAVE **************
+// ===================================
+
+saveLegacyMatchBtn.addEventListener('click', async function() {
+
+    if (!currentLegacyMatch) return;
+
+    const rows = document.querySelectorAll(
+        '#matchDetailsContent tbody tr'
+    );
+
+    const updatedStats = [];
+
+    // ======================================
+    // COLLECT UPDATED STATISTICS
+    // ======================================
+
+    for (const row of rows) {
+
+        const killsInput = row.querySelector('.legacy-edit-kills');
+        const deathsInput = row.querySelector('.legacy-edit-deaths');
+
+        // Check inputs are valid
+        if (
+            killsInput.value.trim() === '' ||
+            deathsInput.value.trim() === '' ||
+            !killsInput.checkValidity() ||
+            !deathsInput.checkValidity()
+        ) {
+            alert('Please enter valid kills and deaths values.');
+            return;
+        }
+
+        updatedStats.push({
+
+            stat_id: Number(row.dataset.statId),
+
+            kills: Number(killsInput.value),
+
+            deaths: Number(deathsInput.value)
+
+        });
+
+    }
+
+
+    // ======================================
+    // SEND DATA TO PHP
+    // ======================================
+
+    try {
+
+        saveLegacyMatchBtn.disabled = true;
+
+        const response = await fetch(
+            'api/legacyInfo/update-match-details.php',
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    match_id: currentLegacyMatch.id,
+
+                    stats: updatedStats
+
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.error) {
+            throw new Error(result.error || 'Unable to save changes');
+        }
+
+
+        // ======================================
+        // RELOAD UPDATED MATCH
+        // ======================================
+
+        const matchResponse = await fetch(
+            `api/legacyInfo/get-match-details.php?match_id=${currentLegacyMatch.id}`
+        );
+
+        if (!matchResponse.ok) {
+            throw new Error('Changes saved, but unable to reload match details.');
+        }
+
+        const updatedMatch = await matchResponse.json();
+
+        if (updatedMatch.error) {
+            throw new Error(updatedMatch.error);
+        }
+
+        // Replace original match data
+        currentLegacyMatch = updatedMatch;
+
+        // Render refreshed statistics
+        renderLegacyMatchDetails(currentLegacyMatch);
+
+        // Exit editing mode
+        toggleLegacyEditMode(false);
+
+        alert('Match statistics updated successfully!');
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
+
+    } finally {
+
+        saveLegacyMatchBtn.disabled = false;
+
+    }
+
+});
 
 
 
 
 
 
-
-
-// --------
-// SETTINGS
-// --------
+// =================================================
+// ******************* SETTINGS ********************
+// =================================================
 
 // ----- EDIT COMPETITORS - COMPETITOR STATUS ------
 
