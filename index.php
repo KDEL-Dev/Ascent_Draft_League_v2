@@ -243,7 +243,7 @@
                     <div id="statisticsCont" class="h-100 p-3 border rounded-2 d-flex justify-content-center flex-column align-items-center">
                         <div class="d-flex align-items-center">
                             <i class="fa-solid fa-chart-simple"></i>
-                            <h2 class="fs-4 mb-0 mx-3">Legacy Stats</h2>                            
+                            <h2 class="fs-4 mb-0 mx-3">Legacy - Player Stats</h2>                            
                             <i class="fa-solid fa-chart-simple"></i>
                         </div>
                         <p>Stats from all previous seasons</p>

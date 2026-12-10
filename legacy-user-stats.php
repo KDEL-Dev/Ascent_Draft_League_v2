@@ -145,7 +145,7 @@
              
             </div> 
 
-            <h1 class="fs-3 text-center">Legacy Stats</h1>   
+            <h1 class="fs-3 text-center">Legacy - Player Stats</h1>   
             
             
             
@@ -181,9 +181,9 @@
 
                 </div>
                 
-                <div id="lsPlayerStatistics" class="py-3">
+                <div id="lsPlayerStatistics" class="">
 
-                    <h2 class="fs-5 mb-3 text-center">Player Statistics</h2>
+                    <h2 class="fs-5 mb-3 py-3 text-center border-top border-bottom">Player Statistics</h2>
 
                     <div class="table-responsive">
 
@@ -237,7 +237,7 @@
 
                 <div id="lsMatchHistory" class="d-none">
 
-                    <h2 class="fs-5 mb-3 py-3 border-top border-bottom">Match History</h2>
+                    <h2 class="fs-5 mb-3 py-3 border-top border-bottom text-center">Match History</h2>
 
                     <div class="my-3 row">
 
@@ -470,6 +470,7 @@
                             <button type="button"
                                     id="deleteLegacyMatchBtn"
                                     class="btn btn-danger">
+                                    <i class="fa-solid fa-trash"></i>
                                 Delete Matchup
                             </button>
                         </div>
@@ -479,7 +480,7 @@
                                 id="editLegacyMatchBtn"
                                 class="btn btn-warning">
                                 <i class="fa-solid fa-pen-to-square"></i>
-                                Edit
+                                Edit Stats
                             </button>
 
                             <button type="button"
