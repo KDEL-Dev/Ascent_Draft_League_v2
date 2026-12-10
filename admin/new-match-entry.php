@@ -81,7 +81,7 @@
 
     </nav>
 
-    <main class="container bg-white p-3">
+    <main id="legacyNewEntryPage" class="container bg-white p-3">
 
         <div class="w-100 justify-self-start">
                 

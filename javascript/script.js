@@ -3334,7 +3334,88 @@ saveLegacyMatchBtn.addEventListener('click', async function() {
 });
 
 
+// ===================================
+// DELETE LEGACY MATCH
+// ===================================
 
+const deleteLegacyMatchBtn = document.getElementById('deleteLegacyMatchBtn');
+
+
+deleteLegacyMatchBtn.addEventListener('click', async function() {
+
+    if (!currentLegacyMatch) return;
+
+    const matchId = currentLegacyMatch.id;
+
+    const confirmed = confirm(
+        `Are you sure you want to delete this matchup?\n\n` +
+        `${currentLegacyMatch.player1_name} vs ${currentLegacyMatch.player2_name}\n\n` +
+        `This will permanently delete the match and its statistics.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        deleteLegacyMatchBtn.disabled = true;
+
+        const response = await fetch(
+            'api/legacyInfo/delete-match-details.php',
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    match_id: matchId
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.error) {
+            throw new Error(result.error || 'Unable to delete match');
+        }
+
+        // Close modal
+        const modalElement = document.getElementById('matchDetailsModal');
+
+        const modal = bootstrap.Modal.getInstance(modalElement);
+
+        modal.hide();
+
+        // Clear current match
+        currentLegacyMatch = null;
+
+        // Remove deleted match from match history table
+        const matchButton = document.querySelector(
+            `.view-match[data-match-id="${matchId}"]`
+        );
+
+        if (matchButton) {
+            matchButton.closest('tr').remove();
+
+            window.location.reload();
+        }
+
+        alert('Match deleted successfully!');
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
+
+    } finally {
+
+        deleteLegacyMatchBtn.disabled = false;
+
+    }
+
+});
 
 
 

@@ -1376,8 +1376,63 @@ li
 }
 
 
+
+#test
+{
+    flex: balance;
+    flex: wrap;
+
+    flex-wrap: balance;
+}
 #memberListTableAdmin .btn-primary:hover
 {
     background-color: var(--main-color-hover);
     border-color: var(--main-color-hover);
+}
+
+
+/* -----------------------------------------------------------------------
+------------------------ LEGACY STATS - PLALYER STATS ---------------------
+------------------------------------------------------------------------*/
+
+
+#legacyPlayerStatsPage .btn-primary
+{
+    background-color: var(--main-color);
+    border: var(--main-color);
+}
+
+#legacyPlayerStatsPage .btn-primary:hover
+{
+    background-color: var(--main-color-hover);
+    border: var(--main-color-hover);
+}
+
+#legacyPlayerStatsPage .btn-outline-primary {
+    color: var(--info-header);
+    border-color: var(--info-header);
+    background-color: transparent;
+}
+
+#legacyPlayerStatsPage .btn-check:checked + .btn-outline-primary {
+    color: white;
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}
+
+
+/* -----------------------------------------------------------------------
+------------------------ LEGACY STATS - NEW ENTRY ---------------------
+------------------------------------------------------------------------*/
+
+#legacyNewEntryPage .btn-primary
+{
+    background-color: var(--main-color);
+    border: var(--main-color);
+}
+
+#legacyNewEntryPage .btn-primary:hover
+{
+    background-color: var(--main-color-hover);
+    border: var(--main-color-hover);
 }

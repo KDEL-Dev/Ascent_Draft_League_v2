@@ -124,7 +124,7 @@
     <nav class="px-3 mb-3 sticky-top navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
         <?php include 'includes/nav-main.php' ?>
     </nav>
-    <main>
+    <main id="legacyPlayerStatsPage">
         <div class="container p-3 bg-white">
 
             <div class="w-100 d-flex justify-content-between">
@@ -467,7 +467,11 @@
                     <div class="modal-footer w-100 d-flex justify-content-between">
                         
                         <div>
-                            <button class="btn btn-danger">Delete Matchup</button>
+                            <button type="button"
+                                    id="deleteLegacyMatchBtn"
+                                    class="btn btn-danger">
+                                Delete Matchup
+                            </button>
                         </div>
 
                         <div>
