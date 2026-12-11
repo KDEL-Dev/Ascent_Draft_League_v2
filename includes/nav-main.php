@@ -28,13 +28,21 @@
                 <a class="nav-link" href="profile.php">Profile</a>
             </li> -->
 
-            <li class="nav-item" href="#">
-                <a class="nav-link" href="<?= BASE_URL ?>legacy-user-stats.php">Legacy Stats-Players</a>
-            </li>
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Legacy</a>
 
-            <li class="nav-item" href="#">
-                <a class="nav-link" href="<?= BASE_URL ?>legacy-pkmn-stats.php">Legacy Stats-Pkmn</a>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a class="dropdown-item" href="<?= BASE_URL ?>legacy-user-stats.php">Player Stats</a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="<?= BASE_URL ?>legacy-pkmn-stats.php">Pokemon Stats</a>
+                    </li>
+                </ul>
             </li>
+            
+            
 
             <li class="nav-item">
                 <a class="nav-link" href="<?= BASE_URL ?>admin.php">Admin Settings</a>

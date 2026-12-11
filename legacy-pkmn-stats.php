@@ -79,8 +79,8 @@
                 sp.form
 
             ORDER BY
-                total_wins DESC,
-                total_kills DESC;
+                total_kills DESC,
+                total_wins DESC;
     ";
 
     $stmt = $conn->prepare($sql);
