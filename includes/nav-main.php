@@ -27,6 +27,15 @@
             <!-- <li class="nav-item" href="#">
                 <a class="nav-link" href="profile.php">Profile</a>
             </li> -->
+
+            <li class="nav-item" href="#">
+                <a class="nav-link" href="<?= BASE_URL ?>legacy-user-stats.php">Legacy Stats-Players</a>
+            </li>
+
+            <li class="nav-item" href="#">
+                <a class="nav-link" href="<?= BASE_URL ?>legacy-pkmn-stats.php">Legacy Stats-Pkmn</a>
+            </li>
+
             <li class="nav-item">
                 <a class="nav-link" href="<?= BASE_URL ?>admin.php">Admin Settings</a>
             </li>

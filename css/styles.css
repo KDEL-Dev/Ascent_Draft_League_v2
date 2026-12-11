@@ -1436,3 +1436,20 @@ li
     background-color: var(--main-color-hover);
     border: var(--main-color-hover);
 }
+
+
+
+
+
+
+
+
+
+#legacyPlayerStatsPage th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+#legacyPlayerStatsPage th.sortable:hover {
+    background-color: #495057;
+}

@@ -2841,6 +2841,163 @@ if(submitLegacyMatchBtn)
 }
 
 
+
+
+
+
+
+// 
+// STATS PK<MN
+// 
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('#legacyPlayerStatsPage th.sortable')
+        .forEach(header => {
+
+            header.addEventListener('click', function () {
+
+                const table = header.closest('table');
+                const tbody = table.querySelector('tbody');
+
+                const column = Number(header.dataset.column);
+                const ascending = header.dataset.order !== 'asc';
+
+                const rows = Array.from(tbody.querySelectorAll('tr'))
+                    .filter(row => row.cells.length === 10);
+
+                rows.sort((a, b) => {
+
+                    const valueA = a.cells[column].textContent.trim();
+                    const valueB = b.cells[column].textContent.trim();
+
+                    const numA = parseFloat(valueA.replace(/[% ,]/g, ''));
+                    const numB = parseFloat(valueB.replace(/[% ,]/g, ''));
+
+                    let comparison;
+
+                    if (
+                        valueA !== '' &&
+                        valueB !== '' &&
+                        !isNaN(numA) &&
+                        !isNaN(numB)
+                    ) {
+                        comparison = numA - numB;
+                    } else {
+                        comparison = valueA.localeCompare(valueB);
+                    }
+
+                    return ascending ? comparison : -comparison;
+
+                });
+
+                rows.forEach(row => tbody.appendChild(row));
+
+                table.querySelectorAll('th.sortable').forEach(th => {
+                    th.dataset.order = '';
+                    th.textContent = th.textContent
+                        .replace(/[▲▼↕]/g, '')
+                        .trim() + ' ↕';
+                });
+
+                header.dataset.order = ascending ? 'asc' : 'desc';
+
+                header.textContent = header.textContent
+                    .replace(/[▲▼↕]/g, '')
+                    .trim() + (ascending ? ' ▲' : ' ▼');
+
+            });
+
+        });
+
+});
+
+
+
+
+
+// ================================
+// LEGACY POKEMON STATS FILTERS
+// ================================
+
+const pokemonSearch = document.getElementById('pokemonSearch');
+const pokemonTeamFilter = document.getElementById('pokemonTeamFilter');
+const resetPokemonFilters = document.getElementById('resetPokemonFilters');
+
+const pokemonStatsRows = document.querySelectorAll(
+    '#legacyPlayerStatsPage tbody tr[data-pokemon]'
+);
+
+
+function filterPokemonStats() {
+
+    const search = pokemonSearch.value.toLowerCase().trim();
+    const selectedTeam = pokemonTeamFilter.value;
+
+    pokemonStatsRows.forEach(row => {
+
+        const pokemon = row.dataset.pokemon.toLowerCase();
+
+        const teams = row.dataset.teams
+            .split(',')
+            .map(team => team.trim());
+
+        // POKEMON SEARCH
+        const searchMatch = pokemon.includes(search);
+
+        // TEAM FILTER
+        const teamMatch =
+            selectedTeam === '' ||
+            teams.includes(selectedTeam);
+
+        // SHOW OR HIDE ROW
+        row.classList.toggle(
+            'd-none',
+            !(searchMatch && teamMatch)
+        );
+
+    });
+
+}
+
+
+// LISTEN FOR FILTER CHANGES
+
+if (pokemonSearch && pokemonTeamFilter) {
+
+    pokemonSearch.addEventListener('input', filterPokemonStats);
+
+    pokemonTeamFilter.addEventListener('change', filterPokemonStats);
+
+}
+
+
+// RESET FILTERS
+
+if (resetPokemonFilters) {
+
+    resetPokemonFilters.addEventListener('click', function() {
+
+        pokemonSearch.value = '';
+        pokemonTeamFilter.value = '';
+
+        filterPokemonStats();
+
+    });
+
+}
+
+
+
+
+
+
+
+
+
+
 // ================================
 //  LEGACY STATS
 // ================================
@@ -3416,6 +3573,12 @@ deleteLegacyMatchBtn.addEventListener('click', async function() {
     }
 
 });
+
+
+console.log("READ JE")
+
+
+
 
 
 

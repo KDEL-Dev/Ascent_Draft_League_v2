@@ -239,7 +239,7 @@
             </div>
             <!-- Legacy Stats -->
             <div class="row mb-3">
-                <div class="col-lg-6 my-1">
+                <div class="col-12 col-lg-4 my-1">
                     <div id="statisticsCont" class="h-100 p-3 border rounded-2 d-flex justify-content-center flex-column align-items-center">
                         <div class="d-flex align-items-center">
                             <i class="fa-solid fa-chart-simple"></i>
@@ -254,7 +254,7 @@
                     </div>
                 </div>
                 
-                <div class="col-lg-6 my-1">
+                <div class="col-12 col-lg-4 my-1">
                     <div id="pastChampionsCont" class=" p-3 h-100 border rounded-2 d-flex justify-content-center flex-column align-items-center">
                         <div class="d-flex align-items-center">
                             <i class="fa-solid fa-crown"></i>
@@ -264,6 +264,18 @@
                     
                         <p>List of all previous league winners and their teams</p>
                         <a href="champions.php" class="btn btn-primary disabled">Enter</a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 my-1">
+                    <div id="pastChampionsCont" class=" p-3 h-100 border rounded-2 d-flex justify-content-center flex-column align-items-center">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-crown"></i>
+                            <h2 class="fs-4 mb-0 mx-3">Legacy - Pkmn Stats</h2>
+                            <i class="fa-solid fa-crown"></i>
+                        </div>    
+                    
+                        <p>Statistics for All pokemon across all leagues</p>
+                        <a href="legacy-pkmn-stats.php" class="btn btn-primary">Enter</a>
                     </div>
                 </div>
                 
